@@ -13,18 +13,18 @@ type ServiceArea = {
 
 const serviceAreas: ServiceArea[] = [
   {
-    id: 'herefordshire',
-    county: 'Herefordshire',
-    city: 'Hereford',
-    cityCoordinates: [52.0564, -2.7160],
-    towns: ['Leominster', 'Ross-on-Wye', 'Ledbury', 'Bromyard', 'Kington'],
+    id: 'hertfordshire',
+    county: 'Hertfordshire',
+    city: 'Stevenage',
+    cityCoordinates: [51.9029, -0.2004],
+    towns: ['Hemel Hempstead', 'Watford', 'Berkhamsted', 'Tring', 'St Albans', 'Potters Bar'],
   },
   {
-    id: 'worcestershire',
-    county: 'Worcestershire',
-    city: 'Worcester',
-    cityCoordinates: [52.1920, -2.2200],
-    towns: ['Malvern', 'Kidderminster', 'Redditch', 'Bromsgrove', 'Evesham', 'Droitwich Spa'],
+    id: 'buckinghamshire-surrounding',
+    county: 'Buckinghamshire & surrounding areas',
+    city: 'Aylesbury',
+    cityCoordinates: [51.8163, -0.8120],
+    towns: ['Dunstable', 'Luton', 'Wendover', 'Haddenham', 'Waddesdon', 'Brill'],
   },
 ]
 const bounds = serviceAreas.map((area) => area.cityCoordinates)
@@ -81,16 +81,16 @@ export default function ServiceAreaMap() {
   }
 
   return <section className="areas-section section-pad" id="areas" aria-labelledby="areas-title"><div className="container">
-    <div className="areas-heading"><div><h2 id="areas-title">Hereford, Worcester & surrounding towns.</h2><p>Home visits are available across the counties of Herefordshire and Worcestershire—not only within the two cities.</p></div></div>
-    <p className="areas-disclaimer">The places below are useful local reference points, not a complete boundary. Share your postcode when enquiring so Johnson can confirm travel and availability.</p>
+    <div className="areas-heading"><div><h2 id="areas-title">Hertfordshire, Buckinghamshire & surrounding areas.</h2><p>Home visits are available across Hertfordshire, Buckinghamshire, Luton, Dunstable and surrounding areas—not only within the towns shown. Please contact for availability.</p></div></div>
+    <p className="areas-disclaimer">Main postcode areas include AL (St Albans, AL1–AL10), HP (Hemel Hempstead and Aylesbury, including HP1–HP4 and HP17–HP23), SG (Stevenage, SG1–SG14), WD (Watford, WD3–WD7 and WD17–WD25), EN (including EN6, EN7, EN8, EN10 and EN11) and LU (Dunstable and Luton, including LU5 and LU6). The places below are useful local reference points, not a complete boundary. Share your postcode when enquiring so Pratheesh can confirm travel and availability.</p>
     <div className="areas-layout"><div className="areas-list" aria-label="Home visit areas">
       {serviceAreas.map((area) => <button className={selectedId === area.id ? 'area-card is-active' : 'area-card'} type="button" key={area.id} onClick={() => selectArea(area)} aria-pressed={selectedId === area.id}>
-        <span className="area-card-top"><span><MapPin size={17} aria-hidden="true" />{area.county}<small>County</small></span><ArrowUpRight size={20} aria-hidden="true" /></span>
-        <span className="area-city"><Building2 size={18} aria-hidden="true" /><span><small>Principal city</small><strong>{area.city}</strong></span></span>
+        <span className="area-card-top"><span><MapPin size={17} aria-hidden="true" />{area.county}<small>Area</small></span><ArrowUpRight size={20} aria-hidden="true" /></span>
+        <span className="area-city"><Building2 size={18} aria-hidden="true" /><span><small>Reference town</small><strong>{area.city}</strong></span></span>
         <span className="town-list"><small>Including surrounding towns</small><span>{area.towns.join(' · ')}</span></span>
       </button>)}
       <button className="show-all-areas" type="button" onClick={showAll}>Show the full service area</button>
-    </div><div className="area-map-wrap"><div className="area-map" ref={elementRef} role="img" aria-label="Map centred on the cities of Hereford and Worcester within the two-county home-visit area" /><span className="map-corner-label">Herefordshire & Worcestershire</span><a className="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div></div>
+    </div><div className="area-map-wrap"><div className="area-map" ref={elementRef} role="img" aria-label="Map centred on Aylesbury and Stevenage within the Hertfordshire, Buckinghamshire and surrounding home-visit area" /><span className="map-corner-label">Hertfordshire & Surrounding Areas</span><a className="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div></div>
     </div>
   </section>
 }
