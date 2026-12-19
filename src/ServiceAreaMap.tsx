@@ -20,6 +20,20 @@ const serviceAreas: ServiceArea[] = [
     towns: ['Hemel Hempstead', 'Watford', 'Berkhamsted', 'Tring', 'St Albans', 'Potters Bar'],
   },
   {
+    id: 'herefordshire',
+    county: 'Herefordshire',
+    city: 'Hereford',
+    cityCoordinates: [52.0561, -2.7165],
+    towns: ['Bromyard', 'Ledbury'],
+  },
+  {
+    id: 'worcestershire',
+    county: 'Worcestershire',
+    city: 'Worcester',
+    cityCoordinates: [52.1905, -2.2194],
+    towns: ['Worcester city'],
+  },
+  {
     id: 'buckinghamshire-surrounding',
     county: 'Buckinghamshire & surrounding areas',
     city: 'Aylesbury',
@@ -81,8 +95,8 @@ export default function ServiceAreaMap() {
   }
 
   return <section className="areas-section section-pad" id="areas" aria-labelledby="areas-title"><div className="container">
-    <div className="areas-heading"><div><h2 id="areas-title">Hertfordshire, Buckinghamshire & surrounding areas.</h2><p>Home visits are available across Hertfordshire, Buckinghamshire, Luton, Dunstable and surrounding areas—not only within the towns shown. Please contact for availability.</p></div></div>
-    <p className="areas-disclaimer">Main postcode areas include AL (St Albans, AL1–AL10), HP (Hemel Hempstead and Aylesbury, including HP1–HP4 and HP17–HP23), SG (Stevenage, SG1–SG14), WD (Watford, WD3–WD7 and WD17–WD25), EN (including EN6, EN7, EN8, EN10 and EN11) and LU (Dunstable and Luton, including LU5 and LU6). The places below are useful local reference points, not a complete boundary. Share your postcode when enquiring so Pratheesh can confirm travel and availability.</p>
+    <div className="areas-heading"><div><h2 id="areas-title">Hereford, Worcestershire & surrounding areas.</h2><p>Home visits are available across Herefordshire and Worcestershire—not only within the towns shown. Please contact for availability.</p></div></div>
+    <p className="areas-disclaimer">Main postcode areas include HR (Hereford, including HR1, HR2, HR4, HR6, HR8) and WR (Worcester, including WR1, WR2, WR3, WR4, WR5), as well as AL (St Albans, AL1–AL10), HP (Hemel Hempstead and Aylesbury, including HP1–HP4 and HP17–HP23), SG (Stevenage, SG1–SG14), WD (Watford, WD3–WD7 and WD17–WD25), EN (including EN6, EN7, EN8, EN10 and EN11) and LU (Dunstable and Luton, including LU5 and LU6). The places below are useful local reference points, not a complete boundary. Share your postcode when enquiring so Johnson can confirm travel and availability.</p>
     <div className="areas-layout"><div className="areas-list" aria-label="Home visit areas">
       {serviceAreas.map((area) => <button className={selectedId === area.id ? 'area-card is-active' : 'area-card'} type="button" key={area.id} onClick={() => selectArea(area)} aria-pressed={selectedId === area.id}>
         <span className="area-card-top"><span><MapPin size={17} aria-hidden="true" />{area.county}<small>Area</small></span><ArrowUpRight size={20} aria-hidden="true" /></span>
