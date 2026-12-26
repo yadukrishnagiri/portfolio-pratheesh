@@ -15,9 +15,9 @@ const serviceAreas: ServiceArea[] = [
   {
     id: 'hertfordshire',
     county: 'Hertfordshire',
-    city: 'Stevenage',
-    cityCoordinates: [51.9029, -0.2004],
-    towns: ['Hemel Hempstead', 'Watford', 'Berkhamsted', 'Tring', 'St Albans', 'Potters Bar'],
+    city: 'Hemel Hempstead',
+    cityCoordinates: [51.7526, -0.4692],
+    towns: ['Watford', 'Berkhamsted', 'Tring', 'St Albans', 'Potters Bar'],
   },
   {
     id: 'herefordshire',
@@ -42,6 +42,10 @@ const serviceAreas: ServiceArea[] = [
   },
 ]
 const bounds = serviceAreas.map((area) => area.cityCoordinates)
+const townMarkers: { name: string; coordinates: [number, number] }[] = [
+  { name: 'Bromyard', coordinates: [52.1908, -2.5068] },
+  { name: 'Ledbury', coordinates: [52.0339, -2.4235] },
+]
 
 export default function ServiceAreaMap() {
   const elementRef = useRef<HTMLDivElement>(null)
@@ -70,6 +74,10 @@ export default function ServiceAreaMap() {
         marker.getElement()?.classList.add('service-marker')
         markersRef.current[area.id] = marker
       })
+      townMarkers.forEach((town) => {
+        const townMarker = L.circleMarker(town.coordinates, { radius: 5, color: '#fff', weight: 2, fillColor: '#536d67', fillOpacity: 1, interactive: false }).addTo(map)
+        townMarker.bindTooltip(town.name, { permanent: true, direction: 'top', offset: [0, -8], className: 'service-area-tooltip service-town-tooltip' })
+      })
       resizeObserver = new ResizeObserver(() => map.invalidateSize({ animate: false }))
       resizeObserver.observe(element)
     }, { rootMargin: '120px' })
@@ -96,7 +104,7 @@ export default function ServiceAreaMap() {
 
   return <section className="areas-section section-pad" id="areas" aria-labelledby="areas-title"><div className="container">
     <div className="areas-heading"><div><h2 id="areas-title">Hereford, Worcestershire & surrounding areas.</h2><p>Home visits are available across Herefordshire and Worcestershire—not only within the towns shown. Please contact for availability.</p></div></div>
-    <p className="areas-disclaimer">Main postcode areas include HR (Hereford, including HR1, HR2, HR4, HR6, HR8) and WR (Worcester, including WR1, WR2, WR3, WR4, WR5), as well as AL (St Albans, AL1–AL10), HP (Hemel Hempstead and Aylesbury, including HP1–HP4 and HP17–HP23), SG (Stevenage, SG1–SG14), WD (Watford, WD3–WD7 and WD17–WD25), EN (including EN6, EN7, EN8, EN10 and EN11) and LU (Dunstable and Luton, including LU5 and LU6). The places below are useful local reference points, not a complete boundary. Share your postcode when enquiring so Johnson can confirm travel and availability.</p>
+    <p className="areas-disclaimer">Main postcode areas include HR (Hereford, including HR1, HR2, HR4, HR6, HR8) and WR (Worcester, including WR1, WR2, WR3, WR4, WR5), as well as AL (St Albans, AL1–AL10), HP (Hemel Hempstead and Aylesbury, including HP1–HP4 and HP17–HP23), WD (Watford, WD3–WD7 and WD17–WD25), EN (including EN6, EN7, EN8, EN10 and EN11) and LU (Dunstable and Luton, including LU5 and LU6). The places below are useful local reference points, not a complete boundary. Share your postcode when enquiring so Johnson can confirm travel and availability.</p>
     <div className="areas-layout"><div className="areas-list" aria-label="Home visit areas">
       {serviceAreas.map((area) => <button className={selectedId === area.id ? 'area-card is-active' : 'area-card'} type="button" key={area.id} onClick={() => selectArea(area)} aria-pressed={selectedId === area.id}>
         <span className="area-card-top"><span><MapPin size={17} aria-hidden="true" />{area.county}<small>Area</small></span><ArrowUpRight size={20} aria-hidden="true" /></span>
@@ -104,7 +112,7 @@ export default function ServiceAreaMap() {
         <span className="town-list"><small>Including surrounding towns</small><span>{area.towns.join(' · ')}</span></span>
       </button>)}
       <button className="show-all-areas" type="button" onClick={showAll}>Show the full service area</button>
-    </div><div className="area-map-wrap"><div className="area-map" ref={elementRef} role="img" aria-label="Map centred on Aylesbury and Stevenage within the Hertfordshire, Buckinghamshire and surrounding home-visit area" /><span className="map-corner-label">Hertfordshire & Surrounding Areas</span><a className="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div></div>
+    </div><div className="area-map-wrap"><div className="area-map" ref={elementRef} role="img" aria-label="Map showing Hereford, Bromyard, Ledbury, Worcester and Hemel Hempstead within the home-visit area" /><span className="map-corner-label">Herefordshire, Worcestershire & Surrounding Areas</span><a className="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div></div>
     </div>
   </section>
 }
