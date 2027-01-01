@@ -1,12 +1,13 @@
 ---
-name: Johnson George Physiotherapy
+name: Expert Home Physiotherapy
 description: Calm, clear information for UK home physiotherapy
 colors:
-  ink: "#202322"
+  ink: "#153732"
   muted: "#555d5a"
-  line: "#dce1de"
-  light: "#f5f7f6"
-  accent: "#536d67"
+  line: "#d7e3de"
+  light: "#f1f6f4"
+  accent: "#20665b"
+  primary: "#125b50"
   dark: "#27302d"
   white: "#ffffff"
 typography:
@@ -23,37 +24,41 @@ typography:
     lineHeight: 1.65
     letterSpacing: "normal"
 rounded:
-  square: "0px"
+  button: "8px"
+  panel: "18px"
+  photo: "20px"
 spacing:
-  section: "112px"
+  section: "72px"
+  tablet: "56px"
+  phone: "40px"
 components:
   button-primary:
-    backgroundColor: "{colors.ink}"
+    backgroundColor: "{colors.primary}"
     textColor: "{colors.white}"
-    rounded: "{rounded.square}"
+    rounded: "{rounded.button}"
     padding: "14px 19px"
 ---
 
 ## Overview
 
-The site is a quiet, modern information page for people considering physiotherapy at home with Johnson George. White and light grey surfaces, charcoal text, thin rules and a muted eucalyptus accent create a clear reading order. DM Sans is the only typeface. The hero photograph is illustrative and does not depict Johnson or an actual patient.
+The site is a quiet, modern information page for people considering physiotherapy at home with Johnson George. White and light grey surfaces, deep green text, thin rules and a muted eucalyptus accent create a clear reading order. DM Sans is the only typeface. The hero photograph is illustrative and does not depict Johnson or an actual patient.
 
-The hero leads with Johnson’s experience and gives one clear booking action. Confirmed services expand on demand, while professional credentials, coverage and direct contact options establish trust without inventing unconfirmed appointment terms.
+The hero introduces everyday mobility goals and gives one clear booking action. Confirmed services expand on demand, while professional credentials, coverage and direct contact options establish trust without inventing unconfirmed appointment terms.
 
-The service-area section pairs Herefordshire and Worcestershire with an interactive regional map. Selecting a county focuses the map. Tiles use a restrained greyscale treatment, while the availability note and OpenStreetMap credit remain visible.
+The service-area section pairs four enquiry locations with an interactive regional map. Selecting a town focuses the map. Tiles use muted colours, while the availability note and OpenStreetMap credit remain visible.
 
 Motion is limited to small hover and disclosure transitions, with a reduced-motion override. On narrow screens, the content becomes a single column and the navigation becomes an accessible toggle.
 
 ## Colors
 
-- Ink: `#202322`
+- Ink: `#153732`
 - Muted text: `#555d5a`
-- Line: `#dce1de`
-- Light surface: `#f5f7f6`
-- Accent: `#536d67`
+- Line: `#d7e3de`
+- Light surface: `#f1f6f4`
+- Accent: `#20665b`
 - Dark contact surface: `#27302d`
 
-The site uses optimised JPEG imagery in `public/images/`; each file embeds its generation prompt for provenance.
+The hero uses the supplied, AI-enhanced photograph in public/images/home-mobility.jpg.
 
 ## Typography
 

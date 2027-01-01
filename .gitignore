@@ -12,3 +12,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# Local Codex and Impeccable tooling
+/.agents/skills/impeccable/
+/.codex/agents/impeccable_*.toml
+/.impeccable/config.local.json
+/.impeccable/critique/
+/.impeccable/audit/
