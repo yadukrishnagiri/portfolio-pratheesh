@@ -87,3 +87,51 @@
   .atlas .visit-pin span { width:24px; height:24px; margin:7px auto 0; font-size:12px }
   .atlas .visit-label { font-size:11px }
 }
+
+/* Phone layout and touch targets */
+@media (max-width:620px) {
+  .header-inner { min-height:66px; gap:6px }
+  .brand { flex-shrink:1; min-width:0; gap:8px }
+  .brand-icon { flex:none; width:34px; height:34px }
+  .brand-name { font-size:clamp(15px,4.35vw,18px); line-height:1.15 }
+  .brand-name small { font-size:9px; margin-top:3px }
+  .menu-toggle { flex:none; color:var(--ink) }
+  .nav { padding:6px 19px 14px }
+  .nav a { min-height:48px; border-bottom:1px solid var(--line) }
+  .hero { padding-top:26px; gap:16px }
+  .hero-copy { padding:0 }
+  .hero .hero-credential { margin-bottom:13px!important; font-size:10px!important }
+  .hero h1 { font-size:clamp(2rem,9.6vw,3rem); margin-bottom:16px }
+  .hero-copy>p { line-height:1.5 }
+  .hero-actions { margin-top:20px; gap:6px 18px; width:100% }
+  .hero-actions .button { font-size:14px; gap:12px }
+  .quiet-link { min-height:44px }
+  .hero-image-wrap { height:auto; aspect-ratio:4/5; min-height:0; width:100% }
+  .image-note { font-size:11px; bottom:10px; right:10px }
+  main section h2[id] { font-size:clamp(1.85rem,8.2vw,2.4rem); line-height:1.13 }
+  .service-detail summary,.faq-list details summary { font-size:16px; gap:12px }
+  .contact-panel { margin-inline:0; padding:20px 14px }
+  .contact-line { grid-template-columns:20px minmax(0,1fr); gap:8px; overflow-wrap:anywhere }
+  .locations button { min-height:80px }
+  .atlas>button { min-height:44px }
+  .atlas .leaflet-control-zoom a { width:44px; height:44px; line-height:44px }
+}
+@media (max-width:410px) {
+  .hero-actions .button { width:100% }
+  .hero-actions .quiet-link { margin-inline:auto }
+  .credential-grid { grid-template-columns:1fr }
+}
+@media (max-width:360px) {
+  .brand-name small { display:none }
+}
+@media (pointer:coarse) {
+  .atlas .leaflet-container.leaflet-touch-zoom { touch-action:pan-y }
+}
+@media (max-width:410px) {
+  .atlas .leaflet-bottom.leaflet-right { top:10px; bottom:auto }
+  .atlas .leaflet-control-zoom { display:flex; margin:0 8px 0 0 }
+  .atlas .leaflet-control-zoom a { border-bottom:0; border-radius:0 }
+  .atlas .leaflet-control-zoom a+a { border-left:1px solid var(--line) }
+  .atlas>button { top:12px; left:8px; font-size:12px; gap:6px; padding:8px }
+  .atlas .leaflet-control-attribution { position:absolute; top:calc(330px - 29px); right:0; margin:0; white-space:nowrap; font-size:10px }
+}

@@ -60,6 +60,7 @@ export default function ServiceAreaMap() {
       const L = await import('leaflet')
       if (disposed) return
       const view = L.map(element, {
+        dragging: !matchMedia('(pointer: coarse)').matches,
         scrollWheelZoom: false, zoomControl: false, zoomSnap: 0.25, minZoom: 6, maxZoom: 16,
         zoomAnimation: !matchMedia('(prefers-reduced-motion: reduce)').matches
       })
@@ -93,7 +94,7 @@ export default function ServiceAreaMap() {
       function fit() {
         const area = serviceAreas.find(item => item.id === current)
         if (area) view.setView(area.cityCoordinates, 11, { animate: false })
-        else view.fitBounds(bounds, { paddingTopLeft: [48, 126], paddingBottomRight: [84, 72], maxZoom: 9, animate: false })
+        else view.fitBounds(bounds, { paddingTopLeft: [36, 126], paddingBottomRight: [72, 72], maxZoom: 9, animate: false })
       }
       focusMap.current = id => {
         current = id
